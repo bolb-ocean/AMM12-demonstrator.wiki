@@ -1,7 +1,7 @@
 What to do to run AMM12
 The NEMO user guide includes detailed instruction on how to install and compile NEMO and can be viewed here: https://sites.nemo-ocean.io/user-guide/install.html#introduction 
 <br> This guide will assume that you have been able to compile NEMO successfully however we have included steps to aid the user with building AMM12 specifically:
-1. For building NEMO be sure to specify the AMM12 configuration using the -r option:
+1. Build NEMO following the instructions above. Be sure to specify the AMM12 reference configuration using the -r option:
 &ensp; ./makenemo –m 'auto' –r AMM12 -n 'MY_AMM12'
 2. Download and unzip the tarball [git link here]. The folder will have the following structure: 
 * A "bdydata" folder which provides daily tidal forcing at the boundaries for the period 2012-01-01 to 2012-01-10.
