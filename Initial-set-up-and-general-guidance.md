@@ -1,4 +1,3 @@
-What to do to run AMM12
 The NEMO user guide includes detailed instruction on how to install and compile NEMO and can be viewed here: https://sites.nemo-ocean.io/user-guide/install.html#introduction 
 <br> This guide will assume that you have been able to compile NEMO successfully however we have included steps to aid the user with building AMM12 specifically:
 1. Build NEMO following the instructions above. Be sure to specify the AMM12 reference configuration using the -r option:
@@ -15,9 +14,8 @@ The NEMO user guide includes detailed instruction on how to install and compile 
 3. Copy the forcing files into your experiment directory e.g. cp -r AMM12_forcings/* /nemo_5.0.1/cfgs/MY_AMM12/.
 4. At this point we recommend making a copy of your NEMO build after successfully following the previous steps. This allows you to perform new runs or rebuild nemo from a clean install. [newrun.sh] shows an example script for this. 
 
-Step 1: download NEMO => link to User guide
-Step 2: compile NEMO    => link to User guide
-Step 3: download the AMM12 files: https://gws-access.jasmin.ac.uk/public/nemo/sette_inputs/
-Step 4: launch NEMO
+For a brief summary of good practice with experiments: 
+1. If you want to change any NEMO code (.f90 files or files in src) you will need to recompile. Here it is recommended to copy your whole nemo build. 
+2. If you want to change forcings, namelist options, .xml files, you do not need to recompile NEMO. Here you can make a new copy of NEMO or just a copy of your cfgs/MY_AMM12/EXP$$ folder.
 
-Guidance on good practice for running different experiments: Keeping a fresh NEMO copy, copying a reference experiment, using MY_SRC, changing namelist and checking it worked (ocean.output)
+You will see an example of 1. in the "[adding new diagnostic section]", and 2. in "[turning tides off and on section]"
