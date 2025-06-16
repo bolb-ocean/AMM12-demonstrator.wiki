@@ -1,8 +1,14 @@
 What to do to run AMM12
 The NEMO user guide includes detailed instruction on how to install and compile NEMO and can be viewed here: https://sites.nemo-ocean.io/user-guide/install.html#introduction 
 <br> This guide will assume that you have been able to compile NEMO successfully however we have included steps to aid the user with building AMM12 specifically:
-* For building NEMO be sure to specify the AMM12 configuration using the -r option:
+1. For building NEMO be sure to specify the AMM12 configuration using the -r option:
 &ensp; ./makenemo –m 'auto' –r AMM12 -n 'MY_AMM12'
+2. Download and unzip the tarball [git link here]. The folder will have the following structure: 
+* A "bdydata" folder which provides daily tidal forcing at the boundaries for the period 2012-01-01 to 2012-01-10.
+* A "fluxes" folder containing daily surface fluxes, stress and sea surface temperature for the period 2012-01-01 to 2012-01-10.
+* Rivers forcing file "amm12_rivers.nc" which provides daily river forcing for the the period 2012-01-01 to 2012-01-10. Note the Baltic boundary is included within the river file and is specified as a river source. Unlike ordinary river points these Baltic inputs also include salinity and temperature data.
+* 2 restart files "amm12_restart_oce.nc" and "amm12_restart_oce_rk3.nc" which provide salinity and temperature initial conditions.
+* 2 domain files "AMM_R12_sco_domcfg.nc" and "coordinates.bdy.nc". The first is a prebuilt domain for AMM12. The second provides the coordinates for rebuilding the domain. 
 
 
 Step 1: download NEMO => link to User guide
