@@ -26,6 +26,8 @@ The folder will have the following structure:
 3. Copy the forcing files into your experiment directory e.g. cp -r AMM12_forcings/* /nemo_5.0.1/cfgs/MY_AMM12/.
 4. At this point we recommend making a copy of your NEMO build after successfully following the previous steps. This allows you to perform new runs or rebuild nemo from a clean install. [newrun.sh] shows an example script for this. 
 
+```./mpirun -np 16 ./nemo```
+
 For a brief summary of good practice with experiments: 
 1. If you want to change any NEMO code (.f90 files or files in src) you will need to recompile. Here it is recommended to copy your whole nemo build before making changes. 
 2. If you want to change forcings, namelist options, .xml files, you do not need to recompile NEMO. Here you can make a new copy of NEMO or just a copy of your cfgs/MY_AMM12/EXP$$ folder.
