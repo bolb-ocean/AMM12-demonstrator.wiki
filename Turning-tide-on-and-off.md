@@ -35,7 +35,7 @@ The tidal forcing are on by default in the AMM12 namelist_cfg. In this example, 
 /
 ```
 
-To turn the tidal forcing off, we need change `ln_tide` and `nn_dyn2d_dta` from `true` to `false` and `3` to `1` in the namelist_cfg respectively.
+To turn the tidal forcing **off**, we need change `ln_tide` and `nn_dyn2d_dta` from `true` to `false` and `3` to `1` in the namelist_cfg respectively.
 ```
 !-----------------------------------------------------------------------
 &nam_tide      !   tide parameters                                      (default: OFF)
