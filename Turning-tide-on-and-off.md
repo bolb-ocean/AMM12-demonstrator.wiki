@@ -1,4 +1,4 @@
-## Introduction
+## Editing namelist_cfg
 The tidal forcing are on by default in the AMM12 namelist_cfg. In this example, the tidal forcing are on and the following tidal constituents were used. 
 ```
 !-----------------------------------------------------------------------
@@ -48,4 +48,41 @@ To turn the tidal forcing **off**, we need change `ln_tide` and `nn_dyn2d_dta` f
                        ! ! = 1, bdy data are read in 'bdydata .nc' files
                        ! ! = 2, use tidal harmonic forcing data from files
                        ! ! = 3, use external data AND tidal harmonic forcing
+```
+
+### To make NEMO output a single file
+We need to change the `file_definition` in `file_def_nemo-oce.xml` to `one_file`.
+```
+<?xml version="1.0"?>
+
+    <!--
+============================================================================================================
+=                                           output files definition                                        =
+=                                            Define your own files                                         =
+=                                         put the variables you want...                                    =
+============================================================================================================
+    -->
+
+    <file_definition type="one_file" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="10d" min_digits="4">
+```
+
+Using the same command to run NEMO with 16 processors
+```
+mpirun -np 16 ./nemo
+```
+
+The outputs are here.
+
+```
+AMM12_1d_20120102_20120109_grid_T.nc
+AMM12_1d_20120102_20120109_grid_U.nc
+AMM12_1d_20120102_20120109_grid_V.nc
+AMM12_1h_20120102_20120109_shelftb_grid_T.nc
+AMM12_1h_20120102_20120109_shelftb_grid_U.nc
+AMM12_1h_20120102_20120109_shelftb_grid_V.nc
+AMM12_5d_20120102_20120109_grid_T.nc
+AMM12_5d_20120102_20120109_grid_U.nc
+AMM12_5d_20120102_20120109_grid_V.nc
+AMM12_5d_20120102_20120109_grid_W.nc
+
 ```
