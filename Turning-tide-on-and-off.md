@@ -50,7 +50,7 @@ To turn the tidal forcing **off**, we need change `ln_tide` and `nn_dyn2d_dta` f
                        ! ! = 3, use external data AND tidal harmonic forcing
 ```
 
-### To make NEMO output a single file and output the hourly instantaneous ssh.
+## To make NEMO output a single file and output the hourly instantaneous ssh.
 We need to change the `file_definition` in `file_def_nemo-oce.xml` to `one_file`.
 
 Add a new line ``<field field_ref="ssh"  operation="instant" enabled=".TRUE." />``
@@ -100,3 +100,8 @@ AMM12_5d_20120102_20120109_grid_V.nc
 AMM12_5d_20120102_20120109_grid_W.nc
 
 ```
+
+We repeat NEMO run twice with and without tide and visualized the results.
+
+## Visualizing the results
+Attached requirements file here. 
