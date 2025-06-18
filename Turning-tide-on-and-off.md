@@ -50,12 +50,11 @@ To turn the tidal forcing **off**, we need change `ln_tide` and `nn_dyn2d_dta` f
                        ! ! = 3, use external data AND tidal harmonic forcing
 ```
 
-### To make NEMO output a single file
+### To make NEMO output a single file and output the hourly instantaneous ssh.
 We need to change the `file_definition` in `file_def_nemo-oce.xml` to `one_file`.
-```
-<?xml version="1.0"?>
 
-    <!--
+Add a new line ``<field field_ref="ssh"  operation="instant" enabled=".TRUE." />``
+```
 ============================================================================================================
 =                                           output files definition                                        =
 =                                            Define your own files                                         =
@@ -64,6 +63,21 @@ We need to change the `file_definition` in `file_def_nemo-oce.xml` to `one_file`
     -->
 
     <file_definition type="one_file" name="@expname@_@freq@_@startdate@_@enddate@" sync_freq="10d" min_digits="4">
+
+      <file_group id="oce_1ts" output_freq="1ts"  output_level="10" enabled=".TRUE."/> <!-- 1 time step files -->
+
+      <!--old      <file_group id="1h" output_freq="1h"  output_level="10" enabled=".TRUE."/> old --> <!-- 1h files -->
+      <!-- TB files -->
+      <file_group id="oce_1h" output_freq="1h"  output_level="10" enabled=".TRUE."  >
+
+        <file id="file1" name_suffix="_shelftb_grid_T" description="TB ocean T grid variables" enabled=".TRUE." >
+          <field field_ref="sst"  operation="instant" enabled=".TRUE." />
+          <field field_ref="sbt"  operation="instant" enabled=".TRUE." />
+          <field field_ref="sss"  operation="instant" enabled=".TRUE." />
+          <field field_ref="sbs"  operation="instant" enabled=".TRUE." />
+          <field field_ref="ssh"  operation="instant" enabled=".TRUE." />
+        </file>
+
 ```
 
 Using the same command to run NEMO with 16 processors
@@ -71,7 +85,7 @@ Using the same command to run NEMO with 16 processors
 mpirun -np 16 ./nemo
 ```
 
-The outputs are here.
+The daily, hourly and 5 days output are here.
 
 ```
 AMM12_1d_20120102_20120109_grid_T.nc
