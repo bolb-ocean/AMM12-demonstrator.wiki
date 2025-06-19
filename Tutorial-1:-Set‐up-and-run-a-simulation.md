@@ -11,7 +11,7 @@ Build NEMO following the instructions above. Be sure to specify the AMM12 refere
 
 ### Step 3 - Download AMM12 forcings
 
-2. Download and unzip the tarball [git link here].
+2. Download and unzip the AMM12 configuration input files [here](https://gws-access.jasmin.ac.uk/public/nemo/sette_inputs/).
     * untar the data: tar -xvzf AMM12_v5.0.1.tar.gz
 
 The folder will have the following structure: 
