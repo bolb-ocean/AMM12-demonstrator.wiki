@@ -38,4 +38,4 @@ The folder will have the following structure:
 1. If you want to change any NEMO code (.f90 files or files in src) you will need to recompile. Here it is recommended to copy your whole nemo build before making changes. 
 2. If you want to change forcings, namelist options, .xml files, you do not need to recompile NEMO. Here you can make a new copy of NEMO or just a copy of your cfgs/MY_AMM12/EXP$$ folder.
 
-You will see an example of 1. in the "[adding new diagnostic section]", and 2. in "[turning tides off and on section]"
+You will see an example of these in [Tutorial 2](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Tutorial-2:-Changing-namelist-parameters-to-turn-tide-on-and-off) and [Tutorial 3](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Tutorial-3:-Adding-new-Diagnostics)
