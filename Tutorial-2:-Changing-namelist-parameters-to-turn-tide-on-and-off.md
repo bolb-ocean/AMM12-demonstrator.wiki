@@ -1,4 +1,4 @@
-## Step 1 Editing namelist_cfg
+## Step 1 Editing namelist_cfg to turn tide OFF
 The tidal forcings are **on** by default in the AMM12 namelist_cfg. In this example, the tidal forcing are on and the following tidal constituents were used. 
  
 ```
