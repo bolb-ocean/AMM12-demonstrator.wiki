@@ -1,3 +1,5 @@
+In this tutorial, we look at the effects of on sea surface height (SSH) when we run the AMM12 model with tides turned ON and OFF. 
+
 ## Step 1 Editing namelist_cfg to turn tide OFF
 The tidal forcings are **on** by default in the AMM12 namelist_cfg. In this example, the tidal forcing are on and the following tidal constituents were used. 
  
