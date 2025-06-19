@@ -1,6 +1,10 @@
 Welcome to the AMM12-hackathon wiki!
 
-This wiki contains a tutorial on how to set up and use the AMM12 configuration.
+This wiki contains a set of tutorials using the AMM12 configuration:
+
+* [Tutorial 1](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Initial-set-up-and-general-guidance: Set-up the AMM12 standard configuration and perform a simulation. It also contains some general guidance on good practice on ocean modelling.
+* [Tutorial 2](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Turning-tide-on-and-off)
+* [Tutorial 3]
 
 * Part 1: [Initial set up](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Initial-set-up-and-general-guidance) of the configuration, alongside some general guidance.
 * Part 2: [Change namelist parameters](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Turning-tide-on-and-off), with an example of how to set the tides on and off.
