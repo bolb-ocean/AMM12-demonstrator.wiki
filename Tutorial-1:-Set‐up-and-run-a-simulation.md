@@ -29,7 +29,7 @@ The folder will have the following structure:
 ## Step 4: Run an AMM12 simulation
 
 1. Copy the forcing files into your experiment directory e.g. cp -r AMM12_forcings/* /nemo_5.0.1/cfgs/MY_AMM12/.
-2. At this point we recommend making a copy of your NEMO build after successfully following the previous steps. This allows you to perform new runs or rebuild nemo from a clean install. [newrun.sh] shows an example script for this. 
+2. At this point we recommend making a copy of your NEMO build after successfully following the previous steps. This allows you to perform new runs or rebuild nemo from a clean install.
 
 ```./mpirun -np 16 ./nemo```
 
