@@ -18,11 +18,11 @@ Download and unzip the AMM12 configuration input files [here](https://gws-access
 
 The folder will have the following structure: 
 
-_- A "bdydata" folder which provides daily tidal forcing at the boundaries for the period 2012-01-01 to 2012-01-10._<br>
+```_- A "bdydata" folder which provides daily tidal forcing at the boundaries for the period 2012-01-01 to 2012-01-10._<br>
 _- A "fluxes" folder containing daily surface fluxes, stress and sea surface temperature for the period 2012-01-01 to 2012-01-10._<br>
 _- Rivers forcing file "amm12_rivers.nc" which provides daily river forcing for the the period 2012-01-01 to 2012-01-10. Note the Baltic boundary is included within the river file and is specified as a river source. Unlike ordinary river points these Baltic inputs also include salinity and temperature data._<br>
 _- 2 restart files "amm12_restart_oce.nc" and "amm12_restart_oce_rk3.nc" which provide salinity and temperature initial conditions._<br>
-_- 2 domain files "AMM_R12_sco_domcfg.nc" and "coordinates.bdy.nc". The first is a prebuilt domain for AMM12. The second provides the coordinates for rebuilding the domain._<br>
+_- 2 domain files "AMM_R12_sco_domcfg.nc" and "coordinates.bdy.nc". The first is a prebuilt domain for AMM12. The second provides the coordinates for rebuilding the domain._<br>```
 
 ## Step 4: Run an AMM12 simulation
 
