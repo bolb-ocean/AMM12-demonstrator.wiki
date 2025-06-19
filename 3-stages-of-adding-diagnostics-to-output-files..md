@@ -33,7 +33,19 @@ You also can create new fields using simple expressions within field_def_nemo-oc
 <br>`<field id="ttrd_ad" long_name="temperature-trend: advection" standard_name="tendency_of_sea_water_temperature_due_to_advection" unit="degC/s"> sqrt( ttrd_xad^2 + ttrd_yad^2 + ttrd_zad^2 ) </field>`
 Here the variables need to already be defined within the field_def.
 
-Stage 3
+Stage 3 Creating a new diagnostic in the source code
+
+Unlike stage 1 and 2 this step would require recompilation of NEMO. Here it is useful to create a new copy to test changes.
+For a simple example we will add a 15 degree isotherm to the diahth.F90 module:
+1. Here the dia_hth_dep subroutine will calculate the depth and put it into a variable:
+`CALL dia_hth_dep( Kmm, 15., z2d)`
+2. We can then assign it to a XIOS field and send it:
+` iom_put( '15d', z2d)`
+3. Finally we can contain this within a conditional which checks if XIOS is requesting the field:
+`IF( iom_use ('15d') ) THEN  ! depth of the 15 isotherm`
+<br>`   CALL dia_hth_dep( Kmm, 15., z2d )`
+<br>`   CALL iom_put( '15d', z2d )`
+<br>`ENDIF`
 
 
 
