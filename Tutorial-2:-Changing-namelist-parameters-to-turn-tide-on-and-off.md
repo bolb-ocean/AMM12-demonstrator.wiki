@@ -51,7 +51,7 @@ To turn the tidal forcing **off**, we need change `ln_tide` and `nn_dyn2d_dta` f
                        ! ! = 3, use external data AND tidal harmonic forcing
 ```
 
-## To make NEMO output a single file and output the hourly instantaneous ssh.
+## Step 2 To make NEMO output a single file and output the hourly instantaneous ssh.
 We need to change the `file_definition` in `file_def_nemo-oce.xml` to `one_file`.
 
 Add a new line ``<field field_ref="ssh"  operation="instant" enabled=".TRUE." />``
@@ -103,14 +103,14 @@ AMM12_5d_20120102_20120109_grid_W.nc
 ```
 
 ```
-mkdir WOTide
-mv AMM12_*20120102_20120109*.nc WOTide
+mkdir TideOFF
+mv AMM12_*20120102_20120109*.nc TideOFF
 ```
 
 We need to edit the namelist_cfg again to turn the tide **on** and run NEMO again.
 ```
-mkdir WithTide
-mv AMM12_*20120102_20120109*.nc WithTide
+mkdir TideON
+mv AMM12_*20120102_20120109*.nc TideON
 ```
 
 
