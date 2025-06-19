@@ -81,6 +81,8 @@ Add a new line ``<field field_ref="ssh"  operation="instant" enabled=".TRUE." />
 
 ```
 
+## Step 3 Running NEMO with Tide OFF
+
 Using the same command to run NEMO with 16 processors
 ```
 mpirun -np 16 ./nemo
@@ -101,14 +103,18 @@ AMM12_5d_20120102_20120109_grid_V.nc
 AMM12_5d_20120102_20120109_grid_W.nc
 
 ```
-
+We move the files to the folder we created for analysis later.
 ```
 mkdir TideOFF
 mv AMM12_*20120102_20120109*.nc TideOFF
 ```
 
+## Step 4 Running NEMO with Tide ON
 We need to edit the namelist_cfg again to turn the tide **on** and run NEMO again.
+
+
 ```
+mpirun -np 16 ./nemo
 mkdir TideON
 mv AMM12_*20120102_20120109*.nc TideON
 ```
