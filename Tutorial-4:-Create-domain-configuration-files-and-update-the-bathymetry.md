@@ -61,10 +61,10 @@ Then, go to the BMGtools folder, and launch BMGtools:
 ./CheckBMG.sh
 ``` 
 
-Go to "files" and select "Open files", and then select "NEMO" as grid file format, and load both coordinates_BMG.nc and a bathy_BMG.nc as coordinates and bathymetry file. You can also load coastline files such as ghhhs
+Go to "files" and select "Open files", and then select "NEMO" as grid file format, and load both coordinates_BMG.nc and a bathy_BMG.nc as coordinates and bathymetry file. You can also load coastline files such as gshhs coastline [available here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/INPUTS/global_gshhs_h.line.tar.gz).
 
 Notes:
-* If BMGtool does not manage to open the 
+* If BMGtool does not manage to open the file
 
 
 
