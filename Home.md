@@ -7,4 +7,4 @@ This wiki contains a set of tutorials using the AMM12 configuration:
 * [Tutorial 3](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Tutorial-3:-Diagnostics): Add new diagnostics as model outputs.
 * [Tutorial 4](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Tutorial-4:-Create-domain-configuration-files-and-update-the-bathymetry): Create domain configuration files (domain_cfg.nc) and update the bathymetry.
 
-All tutorials are provided with a set of tools that can be found in the [script repository](https://github.com/bolb-ocean/AMM12-hackathon/tree/main/SCRIPTS).
+All tutorials are provided with a set of tools that can be found in the [scripts repository](https://github.com/bolb-ocean/AMM12-hackathon/tree/main/SCRIPTS).
