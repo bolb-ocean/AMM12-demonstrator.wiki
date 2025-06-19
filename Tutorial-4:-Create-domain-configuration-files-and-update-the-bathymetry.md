@@ -1,5 +1,3 @@
-# Tutorial 4: Create domain configuration files and update the bathymetry
-
 This tutorial aim at providing guidelines to update the bathymetry of a NEMO regional configuration from scratch. In particular, it details how to create a domain configuration file from an external bathymetry, and gives insights on how to update the bathymetry at coastlines and provides link to tutorials to create boundary & initial conditions afterwards. 
 
 ## Step 1: Download an external bathymetry file
