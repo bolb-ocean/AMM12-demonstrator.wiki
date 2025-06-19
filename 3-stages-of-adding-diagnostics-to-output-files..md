@@ -24,8 +24,16 @@ You can take this further in two ways. Firstly by defining your own file:
 
 Stage 2 - Defining fields by calling variables
 
-Generally the diagnostic modules (./src/OCE/DIA) in NEMO will have their output fields preconfigured within the provided field_def_nemo-oce.xml. 
+Generally the diagnostic modules (./src/OCE/DIA) in NEMO will have their output fields preconfigured within the provided field_def_nemo-oce.xml. These will activate automatically if they are used within file_def_nemo-oce.xml. For example for the diamlr.F90 module, the fields are predefined within field_def_nemo-oce.xml. This module is then activated when the fields are called within file_def_nemo.xml:
+<br>`<file id="file40" name_suffix="_diamlr_grid_T" enabled=".TRUE." />`
+<br>`  <field_group id="diamlr_fields" group_ref="diamlr_fields" operation="instant" enabled=".TRUE."/>`
+<br>`</file_group>`
 
+You also can create new fields using simple expressions within field_def_nemo-oce.xml. For example the temperature-trend advection is defined as such:
+<br>`<field id="ttrd_ad" long_name="temperature-trend: advection" standard_name="tendency_of_sea_water_temperature_due_to_advection" unit="degC/s"> sqrt( ttrd_xad^2 + ttrd_yad^2 + ttrd_zad^2 ) </field>`
+Here the variables need to already be defined within the field_def.
+
+Stage 3
 
 
 
