@@ -122,8 +122,7 @@ mkdir TideON
 mv AMM12_*20120102_20120109*.nc TideON
 ```
 
-
-## Visualizing the results
+## Step 5 Visualizing the results
 We select a few points within the AMM12 domain and plot the SSH along time. We compare the SSH of NEMO that is run with Tide ON and OFF.
 
-We follow the notebook here to plot the results.
+We follow the [notebook](https://github.com/bolb-ocean/AMM12-hackathon/blob/d74c0765c8706bce221609b7626231e8b1f9a021/SCRIPTS/TIDE/VisualizingOutput.ipynb)here to plot the results.
