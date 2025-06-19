@@ -1,4 +1,4 @@
-In this tutorial, we look at the effects of on sea surface height (SSH) when we run the AMM12 model with tides turned ON and OFF. 
+The aim of this tutorial is to give the readers an opportunity to make changes to the namelist parameters and see the effects of it. Here we choose to use tidal forcing to demonstrate how to make changes to the namelist parameters.   
 
 ## Step 1 Editing namelist_cfg to turn tide OFF
 The tidal forcings are **on** by default in the AMM12 namelist_cfg. In this example, the tidal forcing are on and the following tidal constituents were used. 
@@ -124,4 +124,6 @@ mv AMM12_*20120102_20120109*.nc TideON
 
 
 ## Visualizing the results
-Attached requirements file here. 
+We select a few points within the AMM12 domain and plot the SSH along time. We compare the SSH of NEMO that is run with Tide ON and OFF.
+
+We follow the notebook here to plot the results.
