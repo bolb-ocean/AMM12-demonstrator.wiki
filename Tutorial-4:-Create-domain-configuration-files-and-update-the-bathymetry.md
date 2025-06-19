@@ -25,7 +25,27 @@ The DOMAINcfg tool is designed to create the domain_cfg file. First, link the to
 cd YOUR_WORKING_DIR
 ln -fs {NEMO_DIR}/tools/DOMAINcfg/make_domain_cfg.exe .
 ```
-Then, retrieve the domain_cfg namelist [here](namelist_link] and put it into your working directory
+Then, retrieve the domain_cfg namelist example [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_domcfg_AMM12_from_GEBCO) and put it into your working directory. Depending on the bathymetry you use, you will have to change the name of the bathymetry file, and the name of the bathymetry, latitude and longitude variables at the lines:
+
+```
+   cn_topo     =  'YOURFILENAME.nc'             ! external topo file (nn_bathy =1)
+   cn_bath     =  'BATHY_NAME'                 ! topo name in file  (nn_bathy =1)
+   cn_lon      =  'LON_NAME'                    ! lon  name in file  (nn_bathy =1)
+   cn_lat      =  'LAT_NAME'                    ! lat  name in file  (nn_bathy =1)
+```
+Then, launch the domain_cfg tool:
+
+``` 
+./make_domain_cfg.exe 
+```
+
+At this step, you should have as output a new domain_cfg.nc file, with the GEBCO bathymetry. 
+
+## Step 5: Updating the bathymetry with BMGtool
+
+Usually, bathymetry datasets are defined on the lowest tide point, which means that area that undergo tidal immersion cycles are considered as land points. Thus, mismatches with the coastlines can occur. In order to refine the coaslines, you can download the BMG tool from IFREMER (https://mars3d.ifremer.fr/Les-outils/BathyMeshGridTOOLS) which is very useful to refine the bathymetry.
+
+First, use the script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/create_coords_and_bathy_BMG.sh) to create a coordinates_BMG.nc and a bathy_BMG.nc compatible with BMG, from the domain_cfg file.
 
 
 
