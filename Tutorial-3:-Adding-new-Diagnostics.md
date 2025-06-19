@@ -39,17 +39,18 @@ Here the variables need to already be defined within the field_def.
 Stage 3 Creating a new diagnostic in the source code
 
 Unlike stage 1 and 2 this step would require recompilation of NEMO. Here it is useful to create a new copy to test changes.
-For a simple example we will add a 15 degree isotherm to the diahth.F90 module:
-1. Here the dia_hth_dep subroutine will calculate the depth and put it into the variable z2d:
-`CALL dia_hth_dep( Kmm, 15., z2d)`
-2. We can then assign it to a XIOS field of our choice, '15d', and send it:
-`iom_put( '15d', z2d)`
+For a simple example we will add a diagnostic for the heat content of the first 15m to the diahth.F90 module:
+1. Here the dia_hth_htc subroutine will calculate the heatcontent:
+`CALL dia_hth_htc( Kmm, 15., ts(:,:,:,jp_tem, Kmm), z2d)`
+2. We can then assign it to a XIOS field of our choice, 'hc15', and send it:
+`iom_put( 'hc15', rho0_rcp*z2d)`
 3. Finally we can contain this within a conditional which checks if XIOS is requesting the field:
-`IF( iom_use ('15d') ) THEN  ! depth of the 15 isotherm`
-<br>`   CALL dia_hth_dep( Kmm, 15., z2d )`
-<br>`   CALL iom_put( '15d', z2d )`
+<br>`IF( iom_use ('hc15') ) THEN`
+<br>`   CALL dia_hth_htc( Kmm, ts(:,:,:,jp_tem, Kmm), z2d )`
+<br>`   CALL iom_put( 'hc15', rho0_rcp*z2d )`
 <br>`ENDIF`
 
+After making similar code changes you will need to recompile. The new diagnostics can be saved by adding them within field_def and file_def as above.
 
 
 
