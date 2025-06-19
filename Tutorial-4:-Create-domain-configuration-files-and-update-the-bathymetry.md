@@ -45,7 +45,14 @@ At this step, you should have as output a new domain_cfg.nc file, with the GEBCO
 
 Usually, bathymetry datasets are defined on the lowest tide point, which means that area that undergo tidal immersion cycles are considered as land points. Thus, mismatches with the coastlines can occur. In order to refine the coaslines, you can download the BMG tool from IFREMER (https://mars3d.ifremer.fr/Les-outils/BathyMeshGridTOOLS) which is very useful to refine the bathymetry.
 
-First, use the script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/create_coords_and_bathy_BMG.sh) to create a coordinates_BMG.nc and a bathy_BMG.nc compatible with BMG, from the domain_cfg file.
+BMGtools was develloped for previous NEMO versions (<= 3.6), but we included a script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/create_coords_and_bathy_BMG.sh) to create a coordinates_BMG.nc and a bathy_BMG.nc compatible with BMG from the NEMO5. domain_cfg file (check the file names within the script).
+
+``` 
+chmod +x create_coords_and_bathy_BMG.sh
+./create_coords_and_bathy_BMG.sh
+``` 
+
+
 
 
 
