@@ -112,6 +112,7 @@ mv AMM12_*20120102_20120109*.nc TideOFF
 ## Step 4 Running NEMO with Tide ON
 We need to edit the namelist_cfg again to turn the tide **on** and run NEMO again.
 
+To turn the tidal forcing on again, we need change ln_tide and nn_dyn2d_dta from false to true and 1 to 3 in the namelist_cfg respectively.
 
 ```
 mpirun -np 16 ./nemo
