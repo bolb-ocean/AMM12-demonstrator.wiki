@@ -129,4 +129,4 @@ We select a few points within the AMM12 domain and plot the SSH along time. We c
 ![](https://github.com/bolb-ocean/AMM12-hackathon/blob/a8d50eb24011a069104ef23db4f703e38057530a/SCRIPTS/TIDE/Loc2.png)
 ![](https://github.com/bolb-ocean/AMM12-hackathon/blob/a8d50eb24011a069104ef23db4f703e38057530a/SCRIPTS/TIDE/Loc3.png)
 
-We follow the [notebook](https://github.com/bolb-ocean/AMM12-hackathon/blob/d74c0765c8706bce221609b7626231e8b1f9a021/SCRIPTS/TIDE/VisualizingOutput.ipynb) here to plot the results.
+We follow the [notebook](https://github.com/bolb-ocean/AMM12-hackathon/blob/572c89df462fd1b2f646e42ce8d0506fe7443d22/SCRIPTS/TIDE/VisualizingOutput.ipynb) here to plot the results.
