@@ -1,5 +1,6 @@
-## Editing namelist_cfg
-The tidal forcing are on by default in the AMM12 namelist_cfg. In this example, the tidal forcing are on and the following tidal constituents were used. 
+## Step 1 Editing namelist_cfg
+The tidal forcings are **on** by default in the AMM12 namelist_cfg. In this example, the tidal forcing are on and the following tidal constituents were used. 
+ 
 ```
 !-----------------------------------------------------------------------
 &nam_tide      !   tide parameters                                      (default: OFF)
@@ -85,11 +86,6 @@ Using the same command to run NEMO with 16 processors
 mpirun -np 16 ./nemo
 ```
 
-```mkdir WOTide```
-
-
-
-
 The daily, hourly and 5 days output are here.
 
 ```
@@ -106,7 +102,17 @@ AMM12_5d_20120102_20120109_grid_W.nc
 
 ```
 
-We repeat NEMO run twice with and without tide and visualized the results.
+```
+mkdir WOTide
+mv AMM12_*20120102_20120109*.nc WOTide
+```
+
+We need to edit the namelist_cfg again to turn the tide **on** and run NEMO again.
+```
+mkdir WithTide
+mv AMM12_*20120102_20120109*.nc WithTide
+```
+
 
 ## Visualizing the results
 Attached requirements file here. 
