@@ -85,6 +85,11 @@ Using the same command to run NEMO with 16 processors
 mpirun -np 16 ./nemo
 ```
 
+```mkdir WOTide```
+
+
+
+
 The daily, hourly and 5 days output are here.
 
 ```
