@@ -11,6 +11,8 @@ In this tutorial, we use a GEBCO_2020 file, but the steps are the same for any b
 
 _Note that the EMODNET bathymetry is distributed in tiles, you will need to merge the tiles beforehand, NEMO requires an unique netcdf file for the bathymetry input._
 
+
+
 ## Step 2: Compute the DOMAINcfg tool
 
 The first step is to compute the DOMAINcfg NEMO tool. Follow the steps in the [NEMO user guide](https://sites.nemo-ocean.io/user-guide/tools.html) to compile the tool.
@@ -41,19 +43,28 @@ Then, launch the domain_cfg tool:
 
 At this step, you should have as output a new domain_cfg.nc file, with the GEBCO bathymetry. 
 
+Note: with the version of nemo 5.0.1, the domain_cfg tool 
+
 ## Step 5: Updating the bathymetry with BMGtool
 
 Usually, bathymetry datasets are defined on the lowest tide point, which means that area that undergo tidal immersion cycles are considered as land points. Thus, mismatches with the coastlines can occur. In order to refine the coaslines, you can download the BMG tool from IFREMER (https://mars3d.ifremer.fr/Les-outils/BathyMeshGridTOOLS) which is very useful to refine the bathymetry.
 
-BMGtools was develloped for previous NEMO versions (<= 3.6), but we included a script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/create_coords_and_bathy_BMG.sh) to create a coordinates_BMG.nc and a bathy_BMG.nc compatible with BMG from the NEMO5. domain_cfg file (check the file names within the script).
+_Note: BMGtools was develloped for previous NEMO versions (<= 3.6), but we included a script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/create_coords_and_bathy_BMG.sh) to create a coordinates_BMG.nc and a bathy_BMG.nc compatible with BMG from the NEMO5. domain_cfg file (check the file names within the script)._
 
 ``` 
 chmod +x create_coords_and_bathy_BMG.sh
 ./create_coords_and_bathy_BMG.sh
 ``` 
+Then, go to the BMGtools folder, and launch BMGtools:
 
+``` 
+./CheckBMG.sh
+``` 
 
+Go to "files" and select "Open files", and then select "NEMO" as grid file format, and load both coordinates_BMG.nc and a bathy_BMG.nc as coordinates and bathymetry file. You can also load coastline files such as ghhhs
 
+Notes:
+* If BMGtool does not manage to open the 
 
 
 
