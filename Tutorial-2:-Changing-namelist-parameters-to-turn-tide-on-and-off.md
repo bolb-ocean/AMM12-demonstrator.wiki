@@ -1,4 +1,22 @@
-The aim of this tutorial is to give the readers an opportunity to make changes to the namelist parameters and see the effects of it. Here we choose to use tidal forcing to demonstrate how to make changes to the namelist parameters.   
+## Aim of Tutorial
+The aim of this tutorial is to give the readers an opportunity to make changes to the namelist parameters and see the effects of it. Here we choose to use tidal forcing to demonstrate how to make changes to the namelist parameters. 
+
+You try to change the namelist parameters by following the steps below or simply download from here. 
+NEMO only reads `namelist_cfg` for the run, so the user needs to rename the namelist to `namelist_cfg` before running NEMO.
+
+### namelist_cfg for tide on and off
+1. [`namelist_cfg_TIDEON`](https://github.com/bolb-ocean/AMM12-hackathon/blob/e2a79bb7f1b2b6f5c8fd72345555f8298309fbab/SCRIPTS/TIDE/namelist_cfg_TIDEON)
+2. [`namelist_cfg_TIDEOFF`](https://github.com/bolb-ocean/AMM12-hackathon/blob/e2a79bb7f1b2b6f5c8fd72345555f8298309fbab/SCRIPTS/TIDE/namelist_cfg_TIDEOFF)
+
+### To output hourly ssh
+1. [`file_def_nemo-oce.xml`](https://github.com/bolb-ocean/AMM12-hackathon/blob/e2a79bb7f1b2b6f5c8fd72345555f8298309fbab/SCRIPTS/TIDE/file_def_nemo-oce.xml)
+
+It is always a good practice to copy EXP00 to a new folder for every new configuration/experiments to keep track of what you have done.
+
+```
+cp -r EXP00 EXP_tide_on
+cd EXP_tide_on
+```
 
 ## Step 1 Editing namelist_cfg to turn tide OFF
 The tidal forcings are **on** by default in the AMM12 namelist_cfg. In this example, the tidal forcing are on and the following tidal constituents were used. 
@@ -57,6 +75,8 @@ To turn the tidal forcing **off**, we need change `ln_tide` and `nn_dyn2d_dta` f
 We need to change the `file_definition` in `file_def_nemo-oce.xml` to `one_file`.
 
 Add a new line ``<field field_ref="ssh"  operation="instant" enabled=".TRUE." />``
+
+
 ```
 ============================================================================================================
 =                                           output files definition                                        =
