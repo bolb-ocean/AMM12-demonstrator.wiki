@@ -13,9 +13,9 @@ _Note that the EMODNET bathymetry is distributed in tiles, you will need to merg
 
 
 
-## Step 2: Compute the DOMAINcfg tool
+## Step 2: Compile the DOMAINcfg tool
 
-The first step is to compute the DOMAINcfg NEMO tool. Follow the steps in the [NEMO user guide](https://sites.nemo-ocean.io/user-guide/tools.html) to compile the tool.
+The first step is to compile the DOMAINcfg NEMO tool. Follow the steps in the [NEMO user guide](https://sites.nemo-ocean.io/user-guide/tools.html) to compile the tool.
 
 ## Step 3: create the domain configuration file
 
@@ -30,6 +30,11 @@ ln -fs {NEMO_DIR}/tools/DOMAINcfg/make_domain_cfg.exe .
 Then, retrieve the domain_cfg namelist example [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_domcfg_AMM12_from_GEBCO) and put it into your working directory. Depending on the bathymetry you use, you will have to change the name of the bathymetry file, and the name of the bathymetry, latitude and longitude variables at the lines:
 
 ```
+   nn_bathy    =    2      ! = 0 compute analyticaly
+                           ! = 1 read the bathymetry file
+                           ! = 2 compute from external bathymetry
+                           ! = 3 compute from parent (if "key_agrif")
+
    cn_topo     =  'YOURFILENAME.nc'             ! external topo file (nn_bathy =1)
    cn_bath     =  'BATHY_NAME'                 ! topo name in file  (nn_bathy =1)
    cn_lon      =  'LON_NAME'                    ! lon  name in file  (nn_bathy =1)
@@ -41,10 +46,19 @@ Then, launch the domain_cfg tool:
 ./make_domain_cfg.exe 
 ```
 
-At this step, you should have as output a new domain_cfg.nc file, with the GEBCO bathymetry. 
+At this step, you should have as output a new domain_cfg.nc file, with the GEBCO bathymetry. You can use the python scripts [plot_bathy.py](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/plot_bathy.py) and [plot_bathy_diff.py](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/plot_bathy_diff.py) to plot the new bathymetry and the differences with AMM12 previous bathymetry as in Figure 1.
 
-Note: with the version of nemo 5.0.1, the domain_cfg tool 
+<p align="center" width="100%">
+    <img src="https://github.com/bolb-ocean/AMM12-hackathon/blob/main/FIGURES/Figure_bathy_GEBCO.png">
+</p>
+<p align="center" width="100%">
+    <em>Figure 1: (Top) GEBCO bathymetry interpolated on domain_cfg and (bottom) differences between GEBCO and previous AMM12 bathymetry</em>
+</p>
 
+**Troubleshooting notes:**
+* _With the version of nemo 5.0.1, the domain_cfg tool crashes if you use a regional bathymetry file (=> that does not covers the whole globe). If so, update the domhgr.f90 file in the DOMAINcfg/src/ folder with the updated domhgr.f90 file [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SRC/domhgr.F90) and recompile the DOMAINcfg tool._
+* _Make sure that the bathymetry in the external bathymetry file is positive, that the longitude has no negative values (i.e: from 0 to 360) and that the bathymetry = 0 over land._
+ 
 ## Step 5: Updating the bathymetry with BMGtool
 
 Usually, bathymetry datasets are defined on the lowest tide point, which means that area that undergo tidal immersion cycles are considered as land points. Thus, mismatches with the coastlines can occur. In order to refine the coaslines, you can download the BMG tool from IFREMER (https://mars3d.ifremer.fr/Les-outils/BathyMeshGridTOOLS) which is very useful to refine the bathymetry.
@@ -63,8 +77,41 @@ Then, go to the BMGtools folder, and launch BMGtools:
 
 Go to "files" and select "Open files", and then select "NEMO" as grid file format, and load both coordinates_BMG.nc and a bathy_BMG.nc as coordinates and bathymetry file. You can also load coastline files such as gshhs coastline [available here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/INPUTS/global_gshhs_h.line.tar.gz).
 
-Notes:
-* If BMGtool does not manage to open the file
+Then, you can play around with BMG. By clicking on the icon circled in blue in Figure 2, you can choose your selector (unique point, rectangle, polygon...). Depending on your selector, you can select a unique point or a whole area and assign a bathymetry value to it. In Figure 2, we opened the bay of Bristol that was referenced as land in the domain_cfg file that we created with the steps above.
 
+<p align="center" width="100%">
+    <img src="https://github.com/bolb-ocean/AMM12-hackathon/blob/main/FIGURES/figure_BMG.png">
+</p>
+
+<p align="center" width="100%">
+    <em>Figure 1: Screenshots of BMGtool where we open the bay of bristol.</em>
+</p>
+
+At the end of the process, you can save the updated bathymetry as a netcdf file.
+
+**Troubleshooting notes:**
+* _If BMGtool does not manage to open the file, try to change the projection system when loading the file. For AMM12, the tool usually crashes when using the default projection system WGS84._
+* _If nothing appears when loading the coordinate and bathymetry file along with a coastline file, try load first the coordinate and bathymetry file only (without coastlines). Then, load the coastline file by clicking on the icon circled in red in Figure 2._
+
+## Step 6: Using the updated bathymetry to build a new domain_cfg file
+
+Finally, you can use the updated bathymetry file to create a domain_cfg. For this, you can use the namelist example [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_domcfg_AMM12_from_updated_bathy). Make sure the following lines are updated accordingly to your updated bathymetry file:
+
+```
+   nn_bathy    =    1      ! = 0 compute analyticaly
+                           ! = 1 read the bathymetry file
+                           ! = 2 compute from external bathymetry
+                           ! = 3 compute from parent (if "key_agrif")
+
+   cn_domcfg   =  'AMM_R12_sco_domcfg.nc'                
+   cn_fcoord   =  'AMM_R12_sco_domcfg.nc'             ! external coordinates file (jphgr_msh = 0)
+
+   cn_topo     =  'UPDATED_BATHYMETRY.nc'             ! external topo file (nn_bathy =1)
+   cn_bath     =  'BATHY_NAME'                 ! topo name in file  (nn_bathy =1)
+   cn_lon      =  'LON_NAME'                    ! lon  name in file  (nn_bathy =1)
+   cn_lat      =  'LAT_NAME'                    ! lat  name in file  (nn_bathy =1)
+```
+
+After updating the namelist, you can run the DOMAINcfg tool as in step 3. Then, you can use 
 
 
