@@ -23,7 +23,7 @@ The diamlr.f90 module will activate automatically provided it detects a variable
         <field id="diamlr_r008" field_ref="diamlr_time" expr="cos( __TDE_O1_omega__ * diamlr_time )" enabled=".TRUE."  comment="harmonic:cos:O1"  />
 ```
 Note in context_nemo.xml you will see the rest of the harmonics are disabled. By default all of the constituents NEMO can model are defined in the diamlr_fields within the file_def_nemo-oce.xml file. You can choose constituents as you wish.
-Then to save as an output, the fields are called within our file_def_nemo-oce.xml:
+Then to save as an output, the fields are called within our [file_def_nemo-oce.xml](https://github.com/bolb-ocean/AMM12-demonstrator/blob/main/cfgs_update/file_def_nemo-oce.xml):
 ```
 <file_group id="diamlr_files" output_freq="1h" output_level="10" enabled=".TRUE.">
 	<file id="file40" name_suffix="_diamlr_grid_T" enabled=".TRUE." />
