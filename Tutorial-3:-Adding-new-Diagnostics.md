@@ -1,5 +1,3 @@
-3 stages of adding diagnostics to output files
-
 ## Stage 1 - Creating output files for defined fields.
 
 The simplest way to add diagnostics your output files is to call a field defined in field_def_nemo-oce in the definition of one of your output files in file_def_nemo-oce.xml. This example is covered in our [Turning tide on and off](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Turning-tide-on-and-off) section.
