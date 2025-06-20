@@ -8,13 +8,16 @@ The NEMO user guide includes detailed instruction on how to install and compile 
 ## Step 2 - Compile the AMM12 configuration
 
 Build NEMO following the instructions above. Be sure to specify the AMM12 reference configuration using the -r option:
-<br> &ensp; ./makenemo –m 'auto' –r AMM12 -n 'MY_AMM12'
-
+```
+./makenemo –m 'auto' –r AMM12 -n 'MY_AMM12'
+```
 ## Step 3 - Download AMM12 forcings
 
 Download and unzip the AMM12 configuration input files [here](https://gws-access.jasmin.ac.uk/public/nemo/sette_inputs/).
 
-```tar -xvzf AMM12_v5.0.1.tar.gz```
+```
+tar -xvzf AMM12_v5.0.1.tar.gz
+```
 
 The folder will have the following structure: 
 
