@@ -55,7 +55,7 @@ For a simple example we will add a diagnostic for the heat content of the first 
 3. Finally we can contain this within a conditional which checks if XIOS is requesting the field:
 ```
 IF( iom_use ('hc15') ) THEN
-   CALL dia_hth_htc( Kmm, ts(:,:,:,jp_tem, Kmm), z2d )
+   CALL dia_hth_htc( Kmm, 15., ts(:,:,:,jp_tem, Kmm), z2d )
    CALL iom_put( 'hc15', rho0_rcp*z2d )
 ENDIF
 ```
