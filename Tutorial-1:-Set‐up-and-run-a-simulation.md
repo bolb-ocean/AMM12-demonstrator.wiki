@@ -1,5 +1,5 @@
-
-## Step 1 - download and install NEMO
+This mini tutorial will provide you with additional guidance for setting up the NEMO build for the AMM12 demonstrator.
+## Step 1 - Download and install NEMO
 
 The NEMO user guide includes detailed instruction on how to install and compile NEMO and can be viewed here: https://sites.nemo-ocean.io/user-guide/install.html#introduction 
 
@@ -50,7 +50,7 @@ Extract and then copy the files in the cfgs_update/ directory to your AMM12 buil
 cp -r cfgs_update/* /nemo_5.0.1/cfgs/MY_AMM12/EXP00/.
 ```
 
-## Recommandations on good practices
+## Recommendations on good practices
 
 1. If you want to change any NEMO code (.f90 files or files in src) you will need to recompile. Here it is recommended to copy your whole nemo build before making changes. 
 2. If you want to change forcings, namelist options, .xml files, you do not need to recompile NEMO. Here you can make a new copy of NEMO or just a copy of your cfgs/MY_AMM12/EXP$$ folder.
