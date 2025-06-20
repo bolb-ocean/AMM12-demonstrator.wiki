@@ -47,7 +47,7 @@ Here the variables need to already be defined within the field_def.
 ## Stage 3 Creating a new diagnostic in the source code
 
 Unlike stage 1 and 2 this step would require recompilation of NEMO. Here it is useful to create a new copy to test changes.
-For a simple example we will add a diagnostic for the heat content of the first 15m to the diahth.F90 module:
+For a simple example we will add a diagnostic for the heat content of the first 15m to the src/OCE/DIA/diahth.F90 module:
 1. Here the dia_hth_htc subroutine will calculate the heatcontent:
 `CALL dia_hth_htc( Kmm, 15., ts(:,:,:,jp_tem, Kmm), z2d)`
 2. We can then assign it to a XIOS field of our choice, 'hc15', and send it:
