@@ -128,7 +128,7 @@ The new domain cfg file can be tested with the simplified AMM12 namelist [here](
 ## To go further: boundary conditions, initial forcing
 
 As mentionned above, since the bathymetry was updated, the initial forcing and the boundary condition files should be re-created according to the new bathymetry. You can accomplish this by applying these tutorials or apply these tools to your configuration:
-* **Initial condition file:** _[Tutorial for recreating a pseudo-restart file from the copernicus reanalysis](https://github.com/NOC-MSM/SEAsia/wiki/7.-Initial-conditions---%E2%80%90--pseudo%E2%80%90restart-file)._ 
+* **Initial condition file:** _Follow this [tutorial for recreating a pseudo-restart file from the copernicus reanalysis](https://github.com/NOC-MSM/SEAsia/wiki/7.-Initial-conditions---%E2%80%90--pseudo%E2%80%90restart-file)._ 
 * **Boundary forcing conditions**:<br> 
 &nbsp; &nbsp; _- Use this [tool to build the boundary conditions](https://github.com/NOC-MSM/pyBDY?tab=readme-ov-file), along with some documentation and tutorials._<br> 
 &nbsp; &nbsp; _- Alternatively, follow this [tutorial to make open boundary conditions](https://github.com/NOC-MSM/SEAsia/wiki/4.-Make-open-boundary-conditions)._
