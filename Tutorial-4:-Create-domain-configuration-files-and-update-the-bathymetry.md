@@ -9,7 +9,7 @@ The first thing to do is to download an external bathymetry file in netcdf forma
 In this tutorial, we use a GEBCO_2020 file, but the steps are the same for any bathymetry dataset.
 
 
-_Note that the EMODNET bathymetry is distributed in tiles, you will need to merge the tiles beforehand, NEMO requires an unique netcdf file for the bathymetry input._
+_Note that the EMODNET bathymetry is distributed in tiles, you will need to merge the tiles beforehand, NEMO requires an unique netcdf file for the bathymetry input. To do this, you can follow the steps decribed in sec.1 [here](https://github.com/immerse-project/eNEATL36-BIzoo_Demonstator/wiki/1.-Create-the-input-mesh-files-(for-both-parent-&-child-domains))_
 
 
 
