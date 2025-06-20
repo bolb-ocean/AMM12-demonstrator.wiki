@@ -114,7 +114,8 @@ Finally, you can use the updated bathymetry file to create a domain_cfg. For thi
 
 After updating the namelist, you can run the DOMAINcfg tool as in step 3. It should create a new domain_cfg.nc file from your updated bathymetry. You can then use this bathymetry to run a NEMO simulation.
 
-**Running a simplified NEMO simulation**
+## Step 7: Testing the new domain configuration file in a simplified AMM12 simulation.
+
 At this step, you have created the domain configuration file domain_cfg.nc Nonetheless, since the bathymetry has changed the model will not run with the default AMM12 forcing files, and this for several reasons:
 * The AMM12 default configuration starts from a restart, which comes from a previous simulation using the previous AMM12 bathymetry. Thus, an initialisation file should be re-created. 
 * The forcing files used for the lateral boundary conditions should also be re-created.
