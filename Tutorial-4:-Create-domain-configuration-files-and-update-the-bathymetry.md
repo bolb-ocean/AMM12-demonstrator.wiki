@@ -9,7 +9,7 @@ The first thing to do is to download an external bathymetry file in netcdf forma
 In this tutorial, we use a GEBCO_2020 file, but the steps are the same for any bathymetry dataset.
 
 
-_Note that the EMODNET bathymetry is distributed in tiles, you will need to merge the tiles beforehand, NEMO requires an unique netcdf file for the bathymetry input. To do this, you can follow the steps decribed in sec.1 [here](https://github.com/immerse-project/eNEATL36-BIzoo_Demonstator/wiki/1.-Create-the-input-mesh-files-(for-both-parent-&-child-domains))_.
+> _Note that the EMODNET bathymetry is distributed in tiles, you will need to merge the tiles beforehand, NEMO requires an unique netcdf file for the bathymetry input. To do this, you can follow the steps decribed in sec.1 [here](https://github.com/immerse-project/eNEATL36-BIzoo_Demonstator/wiki/1.-Create-the-input-mesh-files-(for-both-parent-&-child-domains))_.
 
 
 
@@ -55,15 +55,15 @@ At this step, you should have as output a new domain_cfg.nc file, with the GEBCO
     <em>Figure 1: (Top) GEBCO bathymetry interpolated on domain_cfg and (bottom) differences between GEBCO and previous AMM12 bathymetry</em>
 </p>
 
-**Troubleshooting notes:**
-* _With the version of nemo 5.0.1, the domain_cfg tool crashes if you use a regional bathymetry file (=> that does not covers the whole globe). If so, update the domhgr.f90 file in the DOMAINcfg/src/ folder with the updated domhgr.f90 file [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SRC/domhgr.F90) and recompile the DOMAINcfg tool._
-* _Make sure that the bathymetry in the external bathymetry file is positive, that the longitude has no negative values (i.e: from 0 to 360) and that the bathymetry = 0 over land._
+> **Troubleshooting notes:**
+> * _With the version of nemo 5.0.1, the domain_cfg tool crashes if you use a regional bathymetry file (=> that does not covers the whole globe). If so, update the domhgr.f90 file in the DOMAINcfg/src/ folder with the updated domhgr.f90 file [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SRC/domhgr.F90) and recompile the DOMAINcfg tool._
+> * _Make sure that the bathymetry in the external bathymetry file is positive, that the longitude has no negative values (i.e: from 0 to 360) and that the bathymetry = 0 over land._
  
 ## Step 5: Updating the bathymetry with BMGtool
 
 Usually, bathymetry datasets are defined on the lowest tide point, which means that area that undergo tidal immersion cycles are considered as land points. Thus, mismatches with the coastlines can occur. In order to refine the coaslines, you can download the BMG tool from IFREMER (https://mars3d.ifremer.fr/Les-outils/BathyMeshGridTOOLS) which is very useful to refine the bathymetry.
 
-_Note: BMGtools was develloped for previous NEMO versions (<= 3.6), but we included a script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/create_coords_and_bathy_BMG.sh) to create a coordinates_BMG.nc and a bathy_BMG.nc compatible with BMG from the NEMO5. domain_cfg file (check the file names within the script)._
+> _Note: BMGtools was develloped for previous NEMO versions (<= 3.6), but we included a script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/create_coords_and_bathy_BMG.sh) to create a coordinates_BMG.nc and a bathy_BMG.nc compatible with BMG from the NEMO5. domain_cfg file (check the file names within the script)._
 
 ``` 
 chmod +x create_coords_and_bathy_BMG.sh
@@ -89,9 +89,9 @@ Then, you can play around with BMG. By clicking on the icon circled in blue in F
 
 At the end of the process, you can save the updated bathymetry as a netcdf file.
 
-**Troubleshooting notes:**
-* _If BMGtool does not manage to open the file, try to change the projection system when loading the file. For AMM12, the tool usually crashes when using the default projection system WGS84._
-* _If nothing appears when loading the coordinate and bathymetry file along with a coastline file, try load first the coordinate and bathymetry file only (without coastlines). Then, load the coastline file by clicking on the icon circled in red in Figure 2._
+> **Troubleshooting notes:**
+> * _If BMGtool does not manage to open the file, try to change the projection system when loading the file. For AMM12, the tool usually crashes when using the default projection system WGS84._
+> * _If nothing appears when loading the coordinate and bathymetry file along with a coastline file, try load first the coordinate and bathymetry file only (without coastlines). Then, load the coastline file by clicking on the icon circled in red in Figure 2._
 
 ## Step 6: Using the updated bathymetry to build a new domain_cfg file
 
@@ -114,13 +114,15 @@ Finally, you can use the updated bathymetry file to create a domain_cfg. For thi
 
 After updating the namelist, you can run the DOMAINcfg tool as in step 3. It should create a new domain_cfg.nc file from your updated bathymetry. You can then use this bathymetry to run a NEMO simulation.
 
+> **Run the AMM12 default configuration with the updated domain_cfg file: why it will not work**
+>
+> _At this step, you have created the domain configuration file domain_cfg.nc Nonetheless, since the bathymetry has changed the model will not run with the default AMM12 forcing files, and this for several reasons:_
+> * _The AMM12 default configuration starts from a restart, which comes from a previous simulation using the previous AMM12 bathymetry. Thus, an initialisation file should be re-created._
+> * _The forcing files used for the lateral boundary conditions should also be re-created._
+
 ## Step 7: Testing the new domain configuration file in a simplified AMM12 simulation.
 
-At this step, you have created the domain configuration file domain_cfg.nc Nonetheless, since the bathymetry has changed the model will not run with the default AMM12 forcing files, and this for several reasons:
-* The AMM12 default configuration starts from a restart, which comes from a previous simulation using the previous AMM12 bathymetry. Thus, an initialisation file should be re-created. 
-* The forcing files used for the lateral boundary conditions should also be re-created.
-
-Nonetheless, the new domain cfg file can be tested with the simplified AMM12 namelist [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_NEMO_notides_norst_nobdy). This namelists gives NEMO parameters to launch a AMM12 simulation initialised from temperature and salinity only, which use the initial state as lateral boundary condition and has no tides. Here we use the AMM12 restart as initial T&S forcing, but the fields have to be drowned (i.e: extrapolated) over the land-sea mask. To do this, you can use the python script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/drown_fields.py) 
+The new domain cfg file can be tested with the simplified AMM12 namelist [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_NEMO_notides_norst_nobdy). This namelists gives NEMO parameters to launch a AMM12 simulation initialised from temperature and salinity only, which use the initial state as lateral boundary condition and has no tides. Here we use the AMM12 restart as initial T&S forcing, but the fields have to be drowned (i.e: extrapolated) over the land-sea mask. To do this, you can use the python script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/drown_fields.py) 
  
 
 ## To go further: boundary conditions, initial forcing
