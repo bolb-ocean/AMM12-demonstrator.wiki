@@ -1,4 +1,4 @@
-This tutorial aim at providing guidelines to update the bathymetry of a NEMO regional configuration from scratch. In particular, it details how to create a domain configuration file from an external bathymetry, and gives insights on how to update the bathymetry at coastlines and provides link to tutorials to create boundary & initial conditions afterwards. 
+This tutorial aim at providing guidelines to update the bathymetry of a NEMO regional configuration from scratch. In particular, it details how to create a domain configuration file from an external bathymetry, and gives insights on how to update the bathymetry at coastlines and provides link to tutorials to create boundary & initial conditions afterwards. Note that this tutorial use the AMM12 configuration, but can be applied to any other configuration.
 
 ## Step 1: Download an external bathymetry file
 
@@ -112,6 +112,22 @@ Finally, you can use the updated bathymetry file to create a domain_cfg. For thi
    cn_lat      =  'LAT_NAME'                    ! lat  name in file  (nn_bathy =1)
 ```
 
-After updating the namelist, you can run the DOMAINcfg tool as in step 3. Then, you can use 
+After updating the namelist, you can run the DOMAINcfg tool as in step 3. It should create a new domain_cfg.nc file from your updated bathymetry. You can then use this bathymetry to run a NEMO simulation.
+
+**Running a simplified NEMO simulation**
+At this step, you have created the domain configuration file domain_cfg.nc Nonetheless, since the bathymetry has changed the model will not run with the default AMM12 forcing files, and this for several reasons:
+* The AMM12 default configuration starts from a restart, which comes from a previous simulation using the previous AMM12 bathymetry. Thus, an initialisation file should be re-created. 
+* The forcing files used for the lateral boundary conditions should also be re-created.
+
+Nonetheless, the new domain cfg file can be tested with the simplified AMM12 namelist [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_NEMO_notides_norst_nobdy). This namelists gives NEMO parameters to launch a AMM12 simulation initialised from temperature and salinity only, which use the initial state as lateral boundary condition and has no tides. Here we use the AMM12 restart as initial T&S forcing, but the fields have to be drowned (i.e: extrapolated) over the land-sea mask. To do this, you can use the python script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/drown_fields.py) 
+ 
+
+## To go further: boundary conditions, initial forcing
+
+As mentionned above, since the bathymetry was updated, the initial forcing and the boundary condition files should be re-created according to the new bathymetry. You can accomplish this by applying these tutorials to your configuration:
+* Initial condition file: A tutorial for recreating a pseudo-restart file from the copernicus reanalysis is available [here](https://github.com/NOC-MSM/SEAsia/wiki/7.-Initial-conditions---%E2%80%90--pseudo%E2%80%90restart-file). 
+* Boundary forcing conditions: A tool to build the boundary conditions is available, along with some documentation and tutorials are available [here](https://github.com/NOC-MSM/pyBDY?tab=readme-ov-file). Alternatively, you can follow the tutorial [here](https://github.com/NOC-MSM/SEAsia/wiki/4.-Make-open-boundary-conditions) and apply it to your configuration.
+
+
 
 
