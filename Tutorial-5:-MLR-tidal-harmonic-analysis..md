@@ -38,5 +38,5 @@ This should output `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_T.nc`.
 python cotide_plots.py
 ```
 This will produce 4 plots as `*_cotide_demo.png`. By default lines of phase are every 60 degrees. Plots should look similar to this:
-![Cotidal plot of modelled M2 tidal constituent. Black lines of phase in degrees, with coloured contours of amplitude in m.](
+![Cotidal plot of modelled M2 tidal constituent. Black lines of phase in degrees, with coloured contours of amplitude in m.](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/FIGURES/M2%20cotidal%20chart.PNG)
 
