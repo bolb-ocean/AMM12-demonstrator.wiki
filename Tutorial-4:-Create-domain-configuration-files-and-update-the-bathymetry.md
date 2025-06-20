@@ -122,7 +122,7 @@ After updating the namelist, you can run the DOMAINcfg tool as in step 3. It sho
 
 ## Step 7: Testing the new domain configuration file in a simplified AMM12 simulation.
 
-The new domain cfg file can be tested with the simplified AMM12 namelist [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_NEMO_notides_norst_nobdy). This namelists gives NEMO parameters to launch a AMM12 simulation initialised from temperature and salinity only, which use the initial state as lateral boundary condition and has no tides. Here we use the AMM12 restart as initial T&S forcing, but the fields have to be drowned (i.e: extrapolated) over the land-sea mask. To do this, you can use the python script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/drown_fields.py) 
+The new domain cfg file can be tested with the [simplified AMM12 namelist](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/NAMELISTS/namelist_cfg_NEMO_notides_norst_nobdy). This namelists gives NEMO parameters to launch a AMM12 simulation initialised from temperature and salinity only, which use the initial state as lateral boundary condition and has no tides. Here we use the AMM12 restart as initial T&S forcing, but the fields have to be drowned (i.e: extrapolated) over the land-sea mask. To do this, you can use the python script [here](https://github.com/bolb-ocean/AMM12-hackathon/blob/main/SCRIPTS/BATHYMETRY_TOOLS/drown_fields.py) 
  
 
 ## To go further: boundary conditions, initial forcing
