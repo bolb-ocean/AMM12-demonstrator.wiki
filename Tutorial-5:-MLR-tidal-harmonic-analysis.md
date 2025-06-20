@@ -11,7 +11,7 @@ cotides_plots.py was tested and developed using:
 * Matplotlib 3.10.0
 
 ## Step 1 - Outputing the files
-The diamlr.f90 module will activate automatically provided it detects a variable used in file_def and field_def. To perform the analysis for the M2, S2, K1, O1 harmonics the following fields have been chosen within the diamlr_fields definition in context_nemo.xml:
+The diamlr.f90 module will activate automatically provided it detects a variable used in file_def and field_def. To perform the analysis for the M2, S2, K1, O1 harmonics the following fields have been chosen within the diamlr_fields definition in [context_nemo.xml](https://github.com/bolb-ocean/AMM12-demonstrator/blob/main/cfgs_update/context_nemo.xml):
 ```
 <field id="diamlr_r001" field_ref="diamlr_time" expr="sin( __TDE_M2_omega__ * diamlr_time )" enabled=".TRUE."  comment="harmonic:sin:M2" />
         <field id="diamlr_r002" field_ref="diamlr_time" expr="cos( __TDE_M2_omega__ * diamlr_time )" enabled=".TRUE."  comment="harmonic:cos:M2" />
