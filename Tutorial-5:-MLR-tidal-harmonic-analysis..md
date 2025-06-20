@@ -1,5 +1,14 @@
 This guide will detail how to activate the diamlr.f90 module and use the outputs to calculate 2D tidal harmonic fields and use these for making Cotidal charts. Further details on the tidal harmonic analysis using multiple-linear-regression analysis can be found in section 12.8 of the NEMO manual.
 
+Prerequisites:
+diamlr.py was tested and adjusted using:
+*Python 3.12.8
+*netCDF4v1.7.2
+cotides_plots.py was tested and developed using:
+*xarray 2025.1.2
+*Python 3.10.16
+*Matplotlib 3.10.0
+
 1. The diamlr.f90 module will activate automatically provided it detects a variable used in file_def and field_def. To perform the analysis for the M2, S2, K1, O1 harmonics the following fields have been chosen within the diamlr_fields definition in context_nemo.xml:
 ```
 <field id="diamlr_r001" field_ref="diamlr_time" expr="sin( __TDE_M2_omega__ * diamlr_time )" enabled=".TRUE."  comment="harmonic:sin:M2" />
@@ -11,8 +20,8 @@ This guide will detail how to activate the diamlr.f90 module and use the outputs
         <field id="diamlr_r007" field_ref="diamlr_time" expr="sin( __TDE_O1_omega__ * diamlr_time )" enabled=".TRUE."  comment="harmonic:sin:O1"  />
         <field id="diamlr_r008" field_ref="diamlr_time" expr="cos( __TDE_O1_omega__ * diamlr_time )" enabled=".TRUE."  comment="harmonic:cos:O1"  />
 ```
-Note in context_nemo.xml you will see the rest of the harmonics are disabled. You can choose constituents as you wish.
-Then to output the fields are called within our file_def_nemo-oce.xml:
+Note in context_nemo.xml you will see the rest of the harmonics are disabled. By default all of the constituents NEMO can model are defined in the diamlr_fields within the file_def_nemo-oce.xml file. You can choose constituents as you wish.
+Then to save as an output, the fields are called within our file_def_nemo-oce.xml:
 ```
 <file_group id="diamlr_files" output_freq="1h" output_level="10" enabled=".TRUE.">
 	<file id="file40" name_suffix="_diamlr_grid_T" enabled=".TRUE." />
@@ -24,3 +33,10 @@ Then to output the fields are called within our file_def_nemo-oce.xml:
 python diamlr.py --file_scalar="AMM12_1h_20120102_20120109_diamlr_scalar.nc" --file_grid="AMM12_1h_20120102_20120109_diamlr_grid_T.nc"
 ```
 This should output `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_T.nc`.
+3. Finally we can produce the cotide_plots using cotide_plots.py. Make sure to point data_dir to a directory containing your *domcfg.nc and `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_T.nc` regression coefficients file. This script will produce a script for each of the M2, S2, K1 and O1 harmonics. You can run this with:
+```
+python cotide_plots.py
+```
+This will produce 4 plots as `*_cotide_demo.png`. By default lines of phase are every 60 degrees. Plots should look similar to this:
+![Cotidal plot of modelled M2 tidal constituent. Black lines of phase in degrees, with coloured contours of amplitude in m.](
+
