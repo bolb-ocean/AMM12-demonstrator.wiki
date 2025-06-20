@@ -31,13 +31,13 @@ Then to save as an output, the fields are called within our file_def_nemo-oce.xm
       </file_group> 
 ```
 ## Step 2 - Post-processing to find regression coefficients
-After running AMM12 with these settings you should have output files which look like: `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_*.nc`. These files need post-processing to calculate the regression coefficients which represent the complex components of our tidal constituents. Copy the diamlr.py script into a directory containing your `AMM12_1h_20120102_20120109_diamlr_*.nc` files. You will need both the scalar file and at least one grid_* file. You can run the script using the following command:
+After running AMM12 with these settings you should have output files which look like: `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_*.nc`. These files need post-processing to calculate the regression coefficients which represent the complex components of our tidal constituents. Copy the [diamlr.py](https://github.com/bolb-ocean/AMM12-demonstrator/blob/main/SCRIPTS/diamlr.py) script into a directory containing your `AMM12_1h_20120102_20120109_diamlr_*.nc` files. You will need both the scalar file and at least one grid_* file. You can run the script using the following command:
 ```
 python diamlr.py --file_scalar="AMM12_1h_20120102_20120109_diamlr_scalar.nc" --file_grid="AMM12_1h_20120102_20120109_diamlr_grid_T.nc"
 ```
 This should output `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_T.nc`.
 ## Step 3 - Cotidal plots
-Finally we can produce the cotide_plots using cotide_plots.py. Make sure to point data_dir to a directory containing the AMM_R12_sco_domcfg.nc (or your own domain_cfg.nc if you rebuilt in tutorial 4) and `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_T.nc` regression coefficients file. This script will produce a script for each of the M2, S2, K1 and O1 harmonics. You can run this with:
+Finally we can produce the cotide_plots using [cotide_plots.py](https://github.com/bolb-ocean/AMM12-demonstrator/blob/main/SCRIPTS/cotide_plots.py). Make sure to point data_dir to a directory containing the AMM_R12_sco_domcfg.nc (or your own domain_cfg.nc if you rebuilt in tutorial 4) and `AMM12_1h_20120102_20120109_diamlr_coeffs_grid_T.nc` regression coefficients file. This script will produce a script for each of the M2, S2, K1 and O1 harmonics. You can run this with:
 ```
 python cotide_plots.py
 ```
