@@ -1,13 +1,14 @@
 This guide will detail how to activate the diamlr.f90 module and use the outputs to calculate 2D tidal harmonic fields and use these for making Cotidal charts. Further details on the tidal harmonic analysis using multiple-linear-regression analysis can be found in section 12.8 of the NEMO manual.
 
 Prerequisites:
-diamlr.py was tested and adjusted using:
-*Python 3.12.8
-*netCDF4v1.7.2
+<br>diamlr.py was tested and adjusted using:
+* Python 3.12.8
+* netCDF4 1.7.2
+
 cotides_plots.py was tested and developed using:
-*xarray 2025.1.2
-*Python 3.10.16
-*Matplotlib 3.10.0
+* xarray 2025.1.2
+* Python 3.10.16
+* Matplotlib 3.10.0
 
 ## Step 1 - Outputing the files
 The diamlr.f90 module will activate automatically provided it detects a variable used in file_def and field_def. To perform the analysis for the M2, S2, K1, O1 harmonics the following fields have been chosen within the diamlr_fields definition in context_nemo.xml:
