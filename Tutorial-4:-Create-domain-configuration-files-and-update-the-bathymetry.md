@@ -131,7 +131,7 @@ As mentionned above, since the bathymetry was updated, the initial forcing and t
 * **Initial condition file:** _[Tutorial for recreating a pseudo-restart file from the copernicus reanalysis](https://github.com/NOC-MSM/SEAsia/wiki/7.-Initial-conditions---%E2%80%90--pseudo%E2%80%90restart-file)._ 
 * **Boundary forcing conditions**:<br> 
 &nbsp; &nbsp; _- Use this [tool to build the boundary conditions](https://github.com/NOC-MSM/pyBDY?tab=readme-ov-file), along with some documentation and tutorials._<br> 
-&nbsp; &nbsp; _- Alternatively, follow this [tutorial to make open boundary conditions](https://github.com/NOC-MSM/SEAsia/wiki/4.-Make-open-boundary-conditions)_
+&nbsp; &nbsp; _- Alternatively, follow this [tutorial to make open boundary conditions](https://github.com/NOC-MSM/SEAsia/wiki/4.-Make-open-boundary-conditions)._
 * **River forcings**: _Since the coastlines have changed, the river forcing (if present) should also be updated._<br> 
 &nbsp; &nbsp; _- Follow this [tutorial  to recreate the river forcing files](https://github.com/NOC-MSM/SEAsia/wiki/6.-River-Forcing)._<br>
 &nbsp; &nbsp; _- If the river forcing is provided as surface boundary condition (`ln_rnf=.true.`), you can follow the step 1 of this [tutorial using an automated script](https://github.com/immerse-project/eNEATL36-BIzoo_Demonstator/wiki/3.-Runoffs) to replace automatically the river mouth towards._
