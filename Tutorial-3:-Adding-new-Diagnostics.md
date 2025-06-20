@@ -1,6 +1,6 @@
 3 stages of adding diagnostics to output files
 
-Stage 1 - Creating output files for defined fields.
+## Stage 1 - Creating output files for defined fields.
 
 The simplest way to add diagnostics your output files is to call a field defined in field_def_nemo-oce in the definition of one of your output files in file_def_nemo-oce.xml. This example is covered in our [Turning tide on and off](https://github.com/bolb-ocean/AMM12-hackathon/wiki/Turning-tide-on-and-off) section.
  
@@ -31,7 +31,7 @@ You can take this further in two ways. Firstly by defining your own file:
     <field_group group_ref="scalar" operation="instant" enabled=".TRUE." />
 </file_group>
 ```
-Stage 2 - Defining fields by calling variables
+## Stage 2 - Defining fields by calling variables
 
 Generally the diagnostic modules (./src/OCE/DIA) in NEMO will have their output fields preconfigured within the provided field_def_nemo-oce.xml. These will activate automatically if they are used within file_def_nemo-oce.xml. For example for the diamlr.F90 module, the fields are predefined within field_def_nemo-oce.xml. This module is then activated when the fields are called within file_def_nemo.xml:
 ```
@@ -45,7 +45,7 @@ You also can create new fields using simple expressions within field_def_nemo-oc
 ```
 Here the variables need to already be defined within the field_def.
 
-Stage 3 Creating a new diagnostic in the source code
+## Stage 3 Creating a new diagnostic in the source code
 
 Unlike stage 1 and 2 this step would require recompilation of NEMO. Here it is useful to create a new copy to test changes.
 For a simple example we will add a diagnostic for the heat content of the first 15m to the diahth.F90 module:
