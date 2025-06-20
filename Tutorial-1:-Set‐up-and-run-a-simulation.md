@@ -26,12 +26,26 @@ The folder will have the following structure:
 - 2 domain files "AMM_R12_sco_domcfg.nc" and "coordinates.bdy.nc". The first is a prebuilt domain for AMM12. The second provides the coordinates for rebuilding the domain.
 ```
 
+
 ## Step 4: Run an AMM12 simulation
 
-1. Copy the forcing files into your experiment directory e.g. cp -r AMM12_forcings/* /nemo_5.0.1/cfgs/MY_AMM12/.
+1. Copy the forcing files into your experiment directory e.g. cp -r AMM12_forcings/* /nemo_5.0.1/cfgs/MY_AMM12/EXP00/.
 2. At this point we recommend making a copy of your NEMO build after successfully following the previous steps. This allows you to perform new runs or rebuild nemo from a clean install.
 
 ```./mpirun -np 16 ./nemo```
+
+## Step 5: Copy AMM12 hackathon config files
+
+Download this repository using 
+```
+git clone git@github.com:bolb-ocean/AMM12-hackathon.git
+``` 
+Or by downloading and extracting from the [latest doi release](https://zenodo.org/records/15704315)
+
+Extract and then copy the files in the cfgs_update/ directory to your AMM12 build.
+```
+cp -r cfgs_update/* /nemo_5.0.1/cfgs/MY_AMM12/EXP00/.
+```
 
 ## Recommandations on good practices
 
